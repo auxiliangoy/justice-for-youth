@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice For Youth - Know Your Rights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2B5B84;
+            --secondary-purple: #6B4C9A;
+            --accent-white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #F8F9FA;
+            --bg-dark: #1A1A1A;
+            --card-bg-light: #FFFFFF;
+            --card-bg-dark: #2D2D2D;
+            --border-color: #E0E0E0;
+        }
+
+        body.dark-mode {
+            --bg-light: #1A1A1A;
+            --text-dark: #FFFFFF;
+            --text-light: #CCCCCC;
+            --card-bg-light: #2D2D2D;
+            --border-color: #444444;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Page Container */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: var(--accent-white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-nav h1 {
+            font-size: 24px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            background: none;
+            border: none;
+            color: var(--accent-white);
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+            padding: 0.5rem;
+        }
+
+        .nav-icon:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-top: 70px;
+            margin-bottom: 80px;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-bottom: 100px;
+                padding: 1rem 0.75rem;
+            }
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Login Page */
+        #login-page {
+            background: linear-gradient(135deg, rgba(43, 91, 132, 0.05) 0%, rgba(107, 76, 154, 0.05) 100%);
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .login-container {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .login-container h2 {
+            font-size: 32px;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+            text-align: center;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background-color: var(--card-bg-light);
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: var(--accent-white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(43, 91, 132, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-purple);
+            color: var(--accent-white);
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--accent-white);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 14px;
+            width: auto;
+        }
+
+        /* Home Dashboard */
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 28px;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-section {
+            background: var(--card-bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary-purple);
+            margin-bottom: 2rem;
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .quote-attribution {
+            font-size: 14px;
+            font-style: normal;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            background: var(--card-bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-tracker h3 {
+            font-size: 18px;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-percent {
+            font-weight: 700;
+            min-width: 40px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(43, 91, 132, 0.15);
+            border-color: var(--primary-blue);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            margin-top: 1rem;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Accordion */
+        .accordion {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .accordion:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(43, 91, 132, 0.1) 0%, rgba(107, 76, 154, 0.1) 100%);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, rgba(43, 91, 132, 0.15) 0%, rgba(107, 76, 154, 0.15) 100%);
+        }
+
+        .accordion-header.active {
+            background: var(--primary-blue);
+            color: var(--accent-white);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+            font-size: 20px;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .accordion-content.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 1000px;
+            }
+        }
+
+        .accordion-content h4 {
+            font-size: 16px;
+            margin: 1rem 0 0.5rem 0;
+            color: var(--primary-blue);
+        }
+
+        .accordion-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .accordion-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .accordion-content li {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .accordion-content li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-purple);
+            font-weight: bold;
+        }
+
+        /* Report Form */
+        .form-container {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-container h2 {
+            font-size: 28px;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .form-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 120px;
+            background-color: var(--card-bg-light);
+            color: var(--text-dark);
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .confirmation-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .confirmation-message.show {
+            display: block;
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .resource-card {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(43, 91, 132, 0.15);
+            border-color: var(--secondary-purple);
+        }
+
+        .resource-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-category {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: var(--accent-white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .resource-description {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            color: var(--text-dark);
+        }
+
+        .resource-contact {
+            font-size: 13px;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .resource-contact strong {
+            color: var(--text-dark);
+        }
+
+        .resource-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            word-break: break-all;
+            transition: color 0.3s;
+        }
+
+        .resource-link:hover {
+            color: var(--secondary-purple);
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: var(--card-bg-light);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: var(--primary-blue);
+        }
+
+        .progress-dot.completed {
+            background: #4CAF50;
+        }
+
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: rgba(43, 91, 132, 0.05);
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+
+        .option.selected {
+            background: rgba(43, 91, 132, 0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .option.correct {
+            background: rgba(76, 175, 80, 0.1);
+            border-color: #4CAF50;
+        }
+
+        .option.incorrect {
+            background: rgba(211, 47, 47, 0.1);
+            border-color: #d32f2f;
+        }
+
+        .explanation {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary-purple);
+            font-size: 14px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .quiz-result {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(107, 76, 154, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid #4CAF50;
+        }
+
+        .quiz-result h3 {
+            font-size: 28px;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-result p {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background: var(--card-bg-light);
+            box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+            z-index: 200;
+            transition: right 0.3s ease-out;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .settings-header h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .settings-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+
+        .settings-section h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .language-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: var(--accent-white);
+            border-color: var(--primary-blue);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(43, 91, 132, 0.1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary-blue);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-white);
+            border-radius: 50%;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 28px;
+        }
+
+        .danger-zone {
+            background: rgba(211, 47, 47, 0.1);
+            border: 2px solid #d32f2f;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        .danger-zone p {
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .btn-danger {
+            background: #d32f2f;
+            color: var(--accent-white);
+            width: 100%;
+        }
+
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+
+        /* Hamburger Menu */
+        .menu-overlay {
+            position: fixed;
+            left: -300px;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: var(--card-bg-light);
+            box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+            z-index: 150;
+            transition: left 0.3s ease-out;
+            overflow-y: auto;
+            padding-top: 70px;
+        }
+
+        .menu-overlay.open {
+            left: 0;
+        }
+
+        .menu-overlay a, .menu-overlay button {
+            display: block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .menu-overlay a:hover, .menu-overlay button:hover {
+            background: var(--bg-light);
+            padding-left: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .menu-overlay a.active {
+            background: rgba(43, 91, 132, 0.1);
+            color: var(--primary-blue);
+            font-weight: 700;
+            border-left: 4px solid var(--primary-blue);
+            padding-left: calc(1.5rem - 4px);
+        }
+
+        /* Bottom Mobile Navigation */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-top: 2px solid var(--secondary-purple);
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 70px;
+        }
+
+        .bottom-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--accent-white);
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+            width: 100%;
+            height: 100%;
+            transition: all 0.3s;
+            gap: 0.25rem;
+        }
+
+        .bottom-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .bottom-nav-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .bottom-nav-icon {
+            font-size: 20px;
+        }
+
+        /* Search Filter */
+        .search-container {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            background-color: var(--card-bg-light);
+            color: var(--text-dark);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-blue);
+            color: var(--accent-white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: var(--secondary-purple);
+        }
+
+        .filter-btn.active {
+            background: var(--secondary-purple);
+            border: 2px solid var(--secondary-purple);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-nav h1 {
+                font-size: 18px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-icons {
+                gap: 0.5rem;
+            }
+
+            .nav-icon {
+                font-size: 20px;
+            }
+
+            .bottom-nav {
+                display: block;
+            }
+
+            .main-content {
+                margin-bottom: 80px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .login-container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+                margin: 1rem auto;
+            }
+
+            .quiz-container {
+                padding: 1.5rem;
+                margin: 1rem auto;
+            }
+
+            .card-title {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .welcome-section h2 {
+                font-size: 22px;
+            }
+
+            .settings-panel {
+                width: 280px;
+                right: -280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-nav {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .top-nav h1 {
+                font-size: 16px;
+            }
+
+            .nav-icon {
+                font-size: 18px;
+                padding: 0.25rem;
+            }
+
+            .main-content {
+                padding: 0.75rem;
+                margin-bottom: 70px;
+            }
+
+            .login-container {
+                padding: 1.25rem;
+                max-width: 100%;
+            }
+
+            .login-container h2 {
+                font-size: 24px;
+            }
+
+            .form-container {
+                padding: 1.25rem;
+            }
+
+            .welcome-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .welcome-section h2 {
+                font-size: 20px;
+            }
+
+            .quote-section {
+                font-size: 15px;
+                padding: 1rem;
+            }
+
+            .accordion-header {
+                padding: 1rem;
+                font-size: 15px;
+            }
+
+            .accordion-content {
+                padding: 1rem;
+            }
+
+            .card-grid {
+                gap: 0.75rem;
+            }
+
+            .resources-grid {
+                gap: 0.75rem;
+            }
+
+            .resource-card {
+                padding: 1rem;
+            }
+
+            .bottom-nav-btn {
+                font-size: 9px;
+            }
+
+            .bottom-nav-icon {
+                font-size: 18px;
+            }
+
+            .settings-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .menu-overlay {
+                width: 100%;
+                left: -100%;
+            }
+        }
+
+        /* Filter Toggle Buttons */
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+
+        .category-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .category-btn.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: var(--accent-white);
+        }
+
+        /* Overlay for mobile menu */
+        .menu-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 140;
+        }
+
+        .menu-backdrop.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .nav-icons {
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <button class="nav-icon hamburger" id="hamburger-btn" aria-label="Menu">☰</button>
+            <h1 id="app-title">Justice For Youth</h1>
+            <div class="nav-icons">
+                <button class="nav-icon" id="home-btn-nav" title="Home">🏠</button>
+                <button class="nav-icon" id="settings-btn" title="Settings">⚙️</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Login/Signup Page -->
+            <div class="page active" id="login-page">
+                <div class="login-container">
+                    <h2 id="login-title">Welcome</h2>
+                    <p class="login-subtitle" id="login-subtitle">Create your account to get started</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email" id="label-email">Email Address</label>
+                            <input type="email" id="email" required>
+                            <div class="error-message" id="error-email"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" id="label-password">Password</label>
+                            <input type="password" id="password" required>
+                            <div class="error-message" id="error-password"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob" id="label-dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                            <div class="error-message" id="error-dob"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="btn-login">Sign In / Create Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Home Dashboard -->
+            <div class="page" id="home-page">
+                <div class="dashboard-header">
+                    <div class="welcome-section">
+                        <h2 id="welcome-message">Welcome back, Youth!</h2>
+                        <p id="welcome-subtitle">Know your rights. Speak up. Make a difference.</p>
+                    </div>
+
+                    <div class="quote-section">
+                        <div id="quote-text">Justice is not a destination, but a journey.</div>
+                        <div class="quote-attribution" id="quote-attribution">— Anonymous</div>
+                    </div>
+
+                    <div class="progress-tracker">
+                        <h3 id="progress-title">Your Learning Progress</h3>
+                        <div class="progress-item">
+                            <span class="progress-label" id="progress-label-quiz">Quiz Completed</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill-quiz"></div>
+                            </div>
+                            <span class="progress-percent" id="progress-percent-quiz">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label" id="progress-label-reports">Reports Submitted</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill-reports"></div>
+                            </div>
+                            <span class="progress-percent" id="progress-percent-reports">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid" id="home-cards-grid">
+                    <div class="card" id="card-rights">
+                        <div class="card-icon">📚</div>
+                        <div class="card-title" id="card-title-rights">Know Your Rights</div>
+                        <div class="card-description" id="card-desc-rights">Learn about your legal rights in 7 key areas</div>
+                        <div class="card-footer">→ Click to explore</div>
+                    </div>
+
+                    <div class="card" id="card-report">
+                        <div class="card-icon">📝</div>
+                        <div class="card-title" id="card-title-report">Report Injustice</div>
+                        <div class="card-description" id="card-desc-report">Safely and anonymously report unfair treatment</div>
+                        <div class="card-footer">→ Click to report</div>
+                    </div>
+
+                    <div class="card" id="card-help">
+                        <div class="card-icon">🆘</div>
+                        <div class="card-title" id="card-title-help">Find Help</div>
+                        <div class="card-description" id="card-desc-help">Connect with legal resources near you</div>
+                        <div class="card-footer">→ Click to browse</div>
+                    </div>
+
+                    <div class="card" id="card-quiz">
+                        <div class="card-icon">❓</div>
+                        <div class="card-title" id="card-title-quiz">Take a Quiz</div>
+                        <div class="card-description" id="card-desc-quiz">Test your knowledge of youth legal rights</div>
+                        <div class="card-footer">→ Click to start</div>
+                    </div>
+
+                    <div class="card" id="card-faq">
+                        <div class="card-icon">💬</div>
+                        <div class="card-title" id="card-title-faq">FAQ</div>
+                        <div class="card-description" id="card-desc-faq">Answers to common legal questions for youth</div>
+                        <div class="card-footer">→ Click to read</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Know Your Rights Page -->
+            <div class="page" id="rights-page">
+                <h2 id="rights-title">Know Your Rights</h2>
+                <p id="rights-subtitle" style="color: var(--text-light); margin-bottom: 2rem;">Understand your legal rights in key areas of your life</p>
+                <div id="accordion-container"></div>
+            </div>
+
+            <!-- Report Injustice Page -->
+            <div class="page" id="report-page">
+                <div class="form-container">
+                    <h2 id="report-title">Report Injustice</h2>
+                    <p class="form-subtitle" id="report-subtitle">Your report is stored only on your device. No one else can see it.</p>
+                    
+                    <div class="confirmation-message" id="report-confirmation">
+                        ✓ Report submitted successfully! Keep a record for your reference.
+                    </div>
+
+                    <form id="report-form">
+                        <div class="form-group">
+                            <label for="incident-type" id="label-incident-type">Type of Incident</label>
+                            <select id="incident-type" required>
+                                <option value="">Select an incident type...</option>
+                                <option value="school">School-Related</option>
+                                <option value="police">Police Interaction</option>
+                                <option value="workplace">Workplace Issue</option>
+                                <option value="housing">Housing Discrimination</option>
+                                <option value="online">Online Harassment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incident-date" id="label-incident-date">Date of Incident</label>
+                            <input type="date" id="incident-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incident-description" id="label-incident-desc">Description of Incident</label>
+                            <textarea id="incident-description" required placeholder="Describe what happened in detail..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incident-location" id="label-incident-location">Location (Optional)</label>
+                            <input type="text" id="incident-location" placeholder="City, State or specific location">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="anonymous-report" checked>
+                            <label for="anonymous-report" id="label-anonymous">Keep my report anonymous</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="btn-submit-report">Submit Report</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Find Help Page -->
+            <div class="page" id="help-page">
+                <h2 id="help-title">Find Help</h2>
+                <p id="help-subtitle" style="color: var(--text-light); margin-bottom: 2rem;">Connect with legal resources and support organizations</p>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="resource-search" placeholder="Search resources...">
+                </div>
+
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all" id="cat-all">All</button>
+                    <button class="category-btn" data-category="legal-aid" id="cat-legal">Legal Aid</button>
+                    <button class="category-btn" data-category="advocacy" id="cat-advocacy">Advocacy</button>
+                    <button class="category-btn" data-category="mental-health" id="cat-mental">Mental Health</button>
+                </div>
+
+                <div class="resources-grid" id="resources-grid"></div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div class="page" id="quiz-page">
+                <div class="quiz-container">
+                    <div class="quiz-progress" id="quiz-progress"></div>
+                    <h2 id="quiz-title">Youth Legal Rights Quiz</h2>
+
+                    <div id="quiz-content"></div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" id="btn-previous-q" style="display: none;">← Previous</button>
+                        <button class="btn btn-primary" id="btn-next-q" style="flex: 1;">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Page -->
+            <div class="page" id="faq-page">
+                <h2 id="faq-title">Frequently Asked Questions</h2>
+                <p id="faq-subtitle" style="color: var(--text-light); margin-bottom: 2rem;">Get answers to common legal questions</p>
+                <div id="faq-accordion-container"></div>
+            </div>
+        </main>
+
+        <!-- Hamburger Menu -->
+        <div class="menu-backdrop" id="menu-backdrop"></div>
+        <div class="menu-overlay" id="menu-overlay" role="navigation" aria-label="Main menu">
+            <a href="#" class="menu-link active" data-page="home-page" id="menu-home">🏠 <span id="menu-home-text">Home</span></a>
+            <a href="#" class="menu-link" data-page="rights-page" id="menu-rights">📚 <span id="menu-rights-text">Know Your Rights</span></a>
+            <a href="#" class="menu-link" data-page="report-page" id="menu-report">📝 <span id="menu-report-text">Report Injustice</span></a>
+            <a href="#" class="menu-link" data-page="help-page" id="menu-help">🆘 <span id="menu-help-text">Find Help</span></a>
+            <a href="#" class="menu-link" data-page="quiz-page" id="menu-quiz">❓ <span id="menu-quiz-text">Quiz</span></a>
+            <a href="#" class="menu-link" data-page="faq-page" id="menu-faq">💬 <span id="menu-faq-text">FAQ</span></a>
+        </div>
+
+        <!-- Bottom Mobile Navigation -->
+        <nav class="bottom-nav">
+            <div class="bottom-nav-items">
+                <button class="bottom-nav-btn active" data-page="home-page" id="bottom-home">
+                    <div class="bottom-nav-icon">🏠</div>
+                    <div id="bottom-home-text">Home</div>
+                </button>
+                <button class="bottom-nav-btn" data-page="report-page" id="bottom-report">
+                    <div class="bottom-nav-icon">📝</div>
+                    <div id="bottom-report-text">Report</div>
+                </button>
+                <button class="bottom-nav-btn" data-page="help-page" id="bottom-help">
+                    <div class="bottom-nav-icon">🆘</div>
+                    <div id="bottom-help-text">Help</div>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settings-panel">
+            <div class="settings-header">
+                <h3 id="settings-title">Settings</h3>
+                <button class="settings-close" id="settings-close">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <h4 id="settings-language-title">Language</h4>
+                <div class="language-buttons">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="fr">Français</button>
+                    <button class="lang-btn" data-lang="es">Español</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4 id="settings-theme-title">Theme</h4>
+                <div class="theme-toggle" id="theme-toggle-btn">
+                    <span id="theme-label">Light Mode</span>
+                    <div class="toggle-switch" id="theme-switch">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section danger-zone">
+                <p id="settings-clear-text">Clear all stored data and reset the application.</p>
+                <button class="btn btn-danger" id="btn-clear-data">Clear All Data</button>
+            </div>
+
+            <div class="settings-section">
+                <button class="btn btn-outline" id="btn-logout" style="width: 100%;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script defer>
+        // =============================================
+        // DATA MANAGEMENT
+        // =============================================
+        const APP_STATE = {
+            user: null,
+            progress: { quizScore: 0, quizTaken: false, reportsSubmitted: 0, lastVisit: null },
+            reports: [],
+            language: 'en',
+            theme: 'light',
+            currentQuizQuestion: 0,
+            quizAnswers: {},
+            quizSubmitted: false
+        };
+
+        // Translations object
+        const TRANSLATIONS = {
+            en: {
+                'app-title': 'Justice For Youth',
+                'login-title': 'Welcome',
+                'login-subtitle': 'Create your account to get started',
+                'label-email': 'Email Address',
+                'label-password': 'Password',
+                'label-dob': 'Date of Birth',
+                'btn-login': 'Sign In / Create Account',
+                'welcome-message': 'Welcome back, {name}!',
+                'welcome-subtitle': 'Know your rights. Speak up. Make a difference.',
+                'progress-title': 'Your Learning Progress',
+                'progress-label-quiz': 'Quiz Completed',
+                'progress-label-reports': 'Reports Submitted',
+                'card-title-rights': 'Know Your Rights',
+                'card-desc-rights': 'Learn about your legal rights in 7 key areas',
+                'card-title-report': 'Report Injustice',
+                'card-desc-report': 'Safely and anonymously report unfair treatment',
+                'card-title-help': 'Find Help',
+                'card-desc-help': 'Connect with legal resources near you',
+                'card-title-quiz': 'Take a Quiz',
+                'card-desc-quiz': 'Test your knowledge of youth legal rights',
+                'card-title-faq': 'FAQ',
+                'card-desc-faq': 'Answers to common legal questions for youth',
+                'rights-title': 'Know Your Rights',
+                'rights-subtitle': 'Understand your legal rights in key areas of your life',
+                'report-title': 'Report Injustice',
+                'report-subtitle': 'Your report is stored only on your device. No one else can see it.',
+                'label-incident-type': 'Type of Incident',
+                'label-incident-date': 'Date of Incident',
+                'label-incident-desc': 'Description of Incident',
+                'label-incident-location': 'Location (Optional)',
+                'label-anonymous': 'Keep my report anonymous',
+                'btn-submit-report': 'Submit Report',
+                'report-confirmation': '✓ Report submitted successfully! Keep a record for your reference.',
+                'help-title': 'Find Help',
+                'help-subtitle': 'Connect with legal resources and support organizations',
+                'quiz-title': 'Youth Legal Rights Quiz',
+                'faq-title': 'Frequently Asked Questions',
+                'faq-subtitle': 'Get answers to common legal questions',
+                'settings-title': 'Settings',
+                'settings-language-title': 'LANGUAGE',
+                'settings-theme-title': 'THEME',
+                'settings-clear-text': 'Clear all stored data and reset the application.',
+                'btn-clear-data': 'Clear All Data',
+                'btn-logout': 'Logout',
+                'menu-home-text': 'Home',
+                'menu-rights-text': 'Know Your Rights',
+                'menu-report-text': 'Report Injustice',
+                'menu-help-text': 'Find Help',
+                'menu-quiz-text': 'Quiz',
+                'menu-faq-text': 'FAQ',
+                'bottom-home-text': 'Home',
+                'bottom-report-text': 'Report',
+                'bottom-help-text': 'Help',
+                'error-invalid-age': 'You must be between 13 and 19 years old to use this app.',
+                'error-invalid-email': 'Please enter a valid email address.',
+                'cat-all': 'All',
+                'cat-legal': 'Legal Aid',
+                'cat-advocacy': 'Advocacy',
+                'cat-mental': 'Mental Health',
+                'btn-next-q': 'Next →',
+                'btn-previous-q': '← Previous'
+            },
+            fr: {
+                'app-title': 'Justice Pour Les Jeunes',
+                'login-title': 'Bienvenue',
+                'login-subtitle': 'Créez votre compte pour commencer',
+                'label-email': 'Adresse Email',
+                'label-password': 'Mot de passe',
+                'label-dob': 'Date de naissance',
+                'btn-login': 'Se connecter / Créer un compte',
+                'welcome-message': 'Bienvenue, {name}!',
+                'welcome-subtitle': 'Connaissez vos droits. Parlez. Faites la différence.',
+                'progress-title': 'Votre progression pédagogique',
+                'progress-label-quiz': 'Quiz terminé',
+                'progress-label-reports': 'Rapports soumis',
+                'card-title-rights': 'Connaître vos droits',
+                'card-desc-rights': 'Apprenez vos droits légaux dans 7 domaines clés',
+                'card-title-report': 'Signaler une injustice',
+                'card-desc-report': 'Signalez les traitements injustes en toute sécurité et anonymement',
+                'card-title-help': 'Trouver de l\'aide',
+                'card-desc-help': 'Connectez-vous avec des ressources juridiques près de chez vous',
+                'card-title-quiz': 'Faire un quiz',
+                'card-desc-quiz': 'Testez vos connaissances sur les droits légaux des jeunes',
+                'card-title-faq': 'FAQ',
+                'card-desc-faq': 'Réponses aux questions juridiques courantes pour les jeunes',
+                'rights-title': 'Connaître vos droits',
+                'rights-subtitle': 'Comprenez vos droits légaux dans les domaines clés de votre vie',
+                'report-title': 'Signaler une injustice',
+                'report-subtitle': 'Votre rapport est stocké uniquement sur votre appareil. Personne d\'autre ne peut le voir.',
+                'label-incident-type': 'Type d\'incident',
+                'label-incident-date': 'Date de l\'incident',
+                'label-incident-desc': 'Description de l\'incident',
+                'label-incident-location': 'Localisation (Optionnel)',
+                'label-anonymous': 'Garder mon rapport anonyme',
+                'btn-submit-report': 'Soumettre le rapport',
+                'report-confirmation': '✓ Rapport soumis avec succès! Conservez un dossier pour votre référence.',
+                'help-title': 'Trouver de l\'aide',
+                'help-subtitle': 'Connectez-vous avec des ressources juridiques et des organisations d\'appui',
+                'quiz-title': 'Quiz sur les droits légaux des jeunes',
+                'faq-title': 'Questions fréquemment posées',
+                'faq-subtitle': 'Obtenez des réponses aux questions juridiques courantes',
+                'settings-title': 'Paramètres',
+                'settings-language-title': 'LANGUE',
+                'settings-theme-title': 'THÈME',
+                'settings-clear-text': 'Effacez toutes les données stockées et réinitialisez l\'application.',
+                'btn-clear-data': 'Effacer toutes les données',
+                'btn-logout': 'Se déconnecter',
+                'menu-home-text': 'Accueil',
+                'menu-rights-text': 'Connaître vos droits',
+                'menu-report-text': 'Signaler une injustice',
+                'menu-help-text': 'Trouver de l\'aide',
+                'menu-quiz-text': 'Quiz',
+                'menu-faq-text': 'FAQ',
+                'bottom-home-text': 'Accueil',
+                'bottom-report-text': 'Signaler',
+                'bottom-help-text': 'Aide',
+                'error-invalid-age': 'Vous devez avoir entre 13 et 19 ans pour utiliser cette application.',
+                'error-invalid-email': 'Veuillez entrer une adresse e-mail valide.',
+                'cat-all': 'Tous',
+                'cat-legal': 'Aide juridique',
+                'cat-advocacy': 'Plaidoyer',
+                'cat-mental': 'Santé mentale',
+                'btn-next-q': 'Suivant →',
+                'btn-previous-q': '← Précédent'
+            },
+            es: {
+                'app-title': 'Justicia Para Jóvenes',
+                'login-title': 'Bienvenido',
+                'login-subtitle': 'Crea tu cuenta para comenzar',
+                'label-email': 'Dirección de correo electrónico',
+                'label-password': 'Contraseña',
+                'label-dob': 'Fecha de nacimiento',
+                'btn-login': 'Inicia sesión / Crear cuenta',
+                'welcome-message': '¡Bienvenido, {name}!',
+                'welcome-subtitle': 'Conoce tus derechos. Habla. Haz la diferencia.',
+                'progress-title': 'Tu progreso de aprendizaje',
+                'progress-label-quiz': 'Quiz completado',
+                'progress-label-reports': 'Reportes presentados',
+                'card-title-rights': 'Conoce tus derechos',
+                'card-desc-rights': 'Aprende tus derechos legales en 7 áreas clave',
+                'card-title-report': 'Reportar injusticia',
+                'card-desc-report': 'Reporta el trato injusto de forma segura y anónima',
+                'card-title-help': 'Encontrar ayuda',
+                'card-desc-help': 'Conecta con recursos legales cerca de ti',
+                'card-title-quiz': 'Hacer un cuestionario',
+                'card-desc-quiz': 'Prueba tu conocimiento de los derechos legales de los jóvenes',
+                'card-title-faq': 'Preguntas frecuentes',
+                'card-desc-faq': 'Respuestas a preguntas legales comunes para jóvenes',
+                'rights-title': 'Conoce tus derechos',
+                'rights-subtitle': 'Comprende tus derechos legales en áreas clave de tu vida',
+                'report-title': 'Reportar injusticia',
+                'report-subtitle': 'Tu informe se almacena solo en tu dispositivo. Nadie más puede verlo.',
+                'label-incident-type': 'Tipo de incidente',
+                'label-incident-date': 'Fecha del incidente',
+                'label-incident-desc': 'Descripción del incidente',
+                'label-incident-location': 'Ubicación (Opcional)',
+                'label-anonymous': 'Mantener mi informe anónimo',
+                'btn-submit-report': 'Enviar informe',
+                'report-confirmation': '✓ ¡Informe enviado exitosamente! Mantén un registro para tu referencia.',
+                'help-title': 'Encontrar ayuda',
+                'help-subtitle': 'Conecta con recursos legales y organizaciones de apoyo',
+                'quiz-title': 'Cuestionario de derechos legales de jóvenes',
+                'faq-title': 'Preguntas frecuentes',
+                'faq-subtitle': 'Obtén respuestas a preguntas legales comunes',
+                'settings-title': 'Configuración',
+                'settings-language-title': 'IDIOMA',
+                'settings-theme-title': 'TEMA',
+                'settings-clear-text': 'Borra todos los datos almacenados y reinicia la aplicación.',
+                'btn-clear-data': 'Borrar todos los datos',
+                'btn-logout': 'Cerrar sesión',
+                'menu-home-text': 'Inicio',
+                'menu-rights-text': 'Conoce tus derechos',
+                'menu-report-text': 'Reportar injusticia',
+                'menu-help-text': 'Encontrar ayuda',
+                'menu-quiz-text': 'Quiz',
+                'menu-faq-text': 'Preguntas frecuentes',
+                'bottom-home-text': 'Inicio',
+                'bottom-report-text': 'Reportar',
+                'bottom-help-text': 'Ayuda',
+                'error-invalid-age': 'Debes tener entre 13 y 19 años para usar esta aplicación.',
+                'error-invalid-email': 'Por favor ingresa una dirección de correo válida.',
+                'cat-all': 'Todos',
+                'cat-legal': 'Ayuda legal',
+                'cat-advocacy': 'Defensa',
+                'cat-mental': 'Salud mental',
+                'btn-next-q': 'Siguiente →',
+                'btn-previous-q': '← Anterior'
+            }
+        };
+
+        // =============================================
+        // CONTENT DATA
+        // =============================================
+        const RIGHTS_CATEGORIES = {
+            en: [
+                {
+                    title: 'School Rights',
+                    icon: '🎓',
+                    content: {
+                        rights: 'You have the right to education free from harassment and discrimination. You can remain silent in disciplinary meetings and ask for a parent/advocate.',
+                        examples: 'Examples: Rights to privacy, fair discipline, reporting bullying',
+                        action: 'If your rights are violated: Document incidents, speak to a trusted adult, contact your school\'s civil rights coordinator, or report to your district.'
+                    }
+                },
+                {
+                    title: 'Online Rights',
+                    icon: '💻',
+                    content: {
+                        rights: 'You have the right to privacy and protection from online harassment. Your personal data should be handled according to privacy laws.',
+                        examples: 'Examples: Protection from cyberbullying, data privacy, consent for photos',
+                        action: 'If violated: Screenshot evidence, block the person, report to platform, tell a trusted adult, consider reporting to police if threats are made.'
+                    }
+                },
+                {
+                    title: 'Work Rights',
+                    icon: '💼',
+                    content: {
+                        rights: 'You have rights to a minimum wage, safe working conditions, limited working hours, and protection from discrimination and exploitation.',
+                        examples: 'Examples: Fair pay, safe conditions, breaks, no hazardous work if under 16',
+                        action: 'If violated: Report to your employer, contact your state\'s Department of Labor, or seek help from a workers\' rights organization.'
+                    }
+                },
+                {
+                    title: 'Police Rights',
+                    icon: '👮',
+                    content: {
+                        rights: 'You have the right to remain silent, to refuse searches without a warrant, to an attorney, and to know why you\'re being detained.',
+                        examples: 'Examples: "Am I free to leave?", right to say "I want a lawyer"',
+                        action: 'If stopped: Stay calm, don\'t resist, ask if you\'re free to leave, say "I want to speak to a lawyer", don\'t consent to searches.'
+                    }
+                },
+                {
+                    title: 'Housing Rights',
+                    icon: '🏠',
+                    content: {
+                        rights: 'You have rights to safe, habitable housing without discrimination based on race, religion, gender, or family status.',
+                        examples: 'Examples: Right to reasonable accommodation, protection from eviction without cause',
+                        action: 'If violated: Document issues with photos, report to local housing authority, contact Fair Housing Center, or seek legal aid.'
+                    }
+                },
+                {
+                    title: 'Immigration Rights',
+                    icon: '✈️',
+                    content: {
+                        rights: 'All young people have certain rights regardless of immigration status, including access to education and emergency healthcare.',
+                        examples: 'Examples: Right to legal representation, protection from deportation without due process',
+                        action: 'If you\'re at risk: Carry your rights card, know ICE hotline number, don\'t open doors without warrant, call a lawyer immediately.'
+                    }
+                },
+                {
+                    title: 'LGBTQ+ Rights',
+                    icon: '🏳️‍🌈',
+                    content: {
+                        rights: 'You have the right to be treated fairly regardless of sexual orientation or gender identity. Schools must protect you from discrimination and harassment.',
+                        examples: 'Examples: Right to use chosen name/pronouns, protection from bullying',
+                        action: 'If violated: Tell a trusted adult, report to school administration, contact LGBTQ+ organizations like The Trevor Project.'
+                    }
+                }
+            ],
+            fr: [
+                {
+                    title: 'Droits scolaires',
+                    icon: '🎓',
+                    content: {
+                        rights: 'Vous avez le droit à l\'éducation sans harcèlement ni discrimination. Vous pouvez garder le silence lors de réunions disciplinaires.',
+                        examples: 'Exemples: Droit à la vie privée, discipline équitable, signalement du harcèlement',
+                        action: 'Si violés: Documentez les incidents, parlez à un adulte de confiance, contactez le coordinateur des droits civils de votre école.'
+                    }
+                },
+                {
+                    title: 'Droits en ligne',
+                    icon: '💻',
+                    content: {
+                        rights: 'Vous avez le droit à la vie privée et à la protection contre le harcèlement en ligne.',
+                        examples: 'Exemples: Protection contre le cyberharcèlement, confidentialité des données',
+                        action: 'Si violés: Prenez des captures d\'écran, bloquez la personne, signalez à la plateforme.'
+                    }
+                },
+                {
+                    title: 'Droits du travail',
+                    icon: '💼',
+                    content: {
+                        rights: 'Vous avez le droit au salaire minimum, à des conditions de travail sûres et à la protection contre la discrimination.',
+                        examples: 'Exemples: Salaire équitable, conditions sûres, pauses, pas de travail dangereux',
+                        action: 'Si violés: Signalez à votre employeur ou au Ministère du Travail.'
+                    }
+                },
+                {
+                    title: 'Droits face à la police',
+                    icon: '👮',
+                    content: {
+                        rights: 'Vous avez le droit de garder le silence, de refuser les fouilles et d\'avoir un avocat.',
+                        examples: 'Exemples: "Suis-je libre de partir?", droit de dire "Je veux un avocat"',
+                        action: 'Si arrêté: Restez calme, demandez si vous êtes libre de partir, dites "Je veux un avocat".'
+                    }
+                },
+                {
+                    title: 'Droits au logement',
+                    icon: '🏠',
+                    content: {
+                        rights: 'Vous avez droit à un logement sûr et habitable sans discrimination.',
+                        examples: 'Exemples: Droit à l\'adaptation raisonnable, protection contre l\'expulsion',
+                        action: 'Si violés: Documentez avec des photos, signalez aux autorités de logement locales.'
+                    }
+                },
+                {
+                    title: 'Droits des immigrants',
+                    icon: '✈️',
+                    content: {
+                        rights: 'Tous les jeunes ont certains droits quel que soit leur statut d\'immigration, y compris l\'accès à l\'éducation.',
+                        examples: 'Exemples: Droit à la représentation légale, protection contre l\'expulsion',
+                        action: 'En cas de risque: Portez votre carte de droits, appelez un avocat immédiatement.'
+                    }
+                },
+                {
+                    title: 'Droits LGBTQ+',
+                    icon: '🏳️‍🌈',
+                    content: {
+                        rights: 'Vous avez le droit d\'être traité équitablement quel que soit votre orientation sexuelle ou identité de genre.',
+                        examples: 'Exemples: Droit d\'utiliser votre nom/pronoms choisis, protection contre le harcèlement',
+                        action: 'Si violés: Parlez à un adulte de confiance, signalez à l\'administration scolaire.'
+                    }
+                }
+            ],
+            es: [
+                {
+                    title: 'Derechos escolares',
+                    icon: '🎓',
+                    content: {
+                        rights: 'Tienes derecho a la educación sin acoso ni discriminación. Puedes permanecer en silencio en reuniones disciplinarias.',
+                        examples: 'Ejemplos: Derecho a la privacidad, disciplina justa, reporte de acoso',
+                        action: 'Si se violan: Documenta incidentes, habla con un adulto de confianza, contacta al coordinador de derechos civiles.'
+                    }
+                },
+                {
+                    title: 'Derechos en línea',
+                    icon: '💻',
+                    content: {
+                        rights: 'Tienes derecho a la privacidad y protección del acoso en línea.',
+                        examples: 'Ejemplos: Protección contra el ciberacoso, privacidad de datos',
+                        action: 'Si se violan: Toma capturas de pantalla, bloquea a la persona, reporta a la plataforma.'
+                    }
+                },
+                {
+                    title: 'Derechos laborales',
+                    icon: '💼',
+                    content: {
+                        rights: 'Tienes derecho al salario mínimo, condiciones de trabajo seguras y protección contra la discriminación.',
+                        examples: 'Ejemplos: Pago justo, condiciones seguras, descansos, sin trabajo peligroso',
+                        action: 'Si se violan: Reporta a tu empleador o al Departamento de Trabajo de tu estado.'
+                    }
+                },
+                {
+                    title: 'Derechos frente a la policía',
+                    icon: '👮',
+                    content: {
+                        rights: 'Tienes derecho a permanecer en silencio, a rehusar búsquedas sin orden y a tener un abogado.',
+                        examples: 'Ejemplos: "¿Soy libre de irme?", derecho a decir "Quiero un abogado"',
+                        action: 'Si te detienen: Mantén la calma, pregunta si eres libre de irte, di "Quiero un abogado".'
+                    }
+                },
+                {
+                    title: 'Derechos de vivienda',
+                    icon: '🏠',
+                    content: {
+                        rights: 'Tienes derecho a una vivienda segura y habitable sin discriminación.',
+                        examples: 'Ejemplos: Derecho a ajuste razonable, protección contra desalojo',
+                        action: 'Si se violan: Documenta con fotos, reporta a las autoridades de vivienda locales.'
+                    }
+                },
+                {
+                    title: 'Derechos de inmigrantes',
+                    icon: '✈️',
+                    content: {
+                        rights: 'Todos los jóvenes tienen ciertos derechos independientemente del estado migratorio, incluido acceso a educación.',
+                        examples: 'Ejemplos: Derecho a representación legal, protección contra deportación',
+                        action: 'En caso de riesgo: Lleva tu tarjeta de derechos, llama a un abogado inmediatamente.'
+                    }
+                },
+                {
+                    title: 'Derechos LGBTQ+',
+                    icon: '🏳️‍🌈',
+                    content: {
+                        rights: 'Tienes derecho a ser tratado equitativamente independientemente de tu orientación sexual o identidad de género.',
+                        examples: 'Ejemplos: Derecho a usar tu nombre/pronombres elegidos, protección contra el acoso',
+                        action: 'Si se violan: Habla con un adulto de confianza, reporta a la administración escolar.'
+                    }
+                }
+            ]
+        };
+
+        const QUIZ_QUESTIONS = {
+            en: [
+                {
+                    question: 'If a police officer stops you on the street, what is your first right?',
+                    options: ['Stay silent and walk away', 'Ask "Am I free to leave?"', 'Answer all questions politely', 'Run away'],
+                    correct: 1,
+                    explanation: 'You have the right to ask "Am I free to leave?" You are not required to answer police questions without a lawyer present.'
+                },
+                {
+                    question: 'Your school wants to search your locker. What can you do?',
+                    options: ['You must allow it', 'Ask if they have a warrant', 'Refuse and ask for a parent', 'Video record it'],
+                    correct: 2,
+                    explanation: 'You can ask to have a parent or guardian present and ask why they want to search. Schools can search if they have reasonable suspicion, but you have the right to question it.'
+                },
+                {
+                    question: 'Someone posts an embarrassing photo of you online. What should you do?',
+                    options: ['Ignore it', 'Post worse photos of them', 'Report to the platform and save evidence', 'Tell no one'],
+                    correct: 2,
+                    explanation: 'Report the content to the social media platform, save screenshots as evidence, and tell a trusted adult. This is cyberbullying and harassment.'
+                },
+                {
+                    question: 'Your employer wants you to work 12 hours a day at 14 years old. Is this legal?',
+                    options: ['Yes, always', 'Only in summer', 'No, this violates labor laws', 'Only if you agree'],
+                    correct: 2,
+                    explanation: 'Labor laws limit work hours for minors. At 14, you typically cannot work more than 3 hours on school days. This violates federal labor laws.'
+                },
+                {
+                    question: 'A landlord refuses to rent to you because of your religion. What is this?',
+                    options: ['Their choice', 'Discrimination', 'Normal business practice', 'Allowed in most states'],
+                    correct: 1,
+                    explanation: 'This is housing discrimination, which is illegal under the Fair Housing Act. Report it to the HUD or your state\'s Fair Housing agency.'
+                }
+            ],
+            fr: [
+                {
+                    question: 'Si un policier vous arrête dans la rue, quel est votre premier droit?',
+                    options: ['Rester silencieux et partir', 'Demander "Suis-je libre de partir?"', 'Répondre poliment à toutes les questions', 'Courir'],
+                    correct: 1,
+                    explanation: 'Vous avez le droit de demander "Suis-je libre de partir?" Vous n\'êtes pas obligé de répondre aux questions sans un avocat.'
+                },
+                {
+                    question: 'Votre école veut fouiller votre casier. Que pouvez-vous faire?',
+                    options: ['Vous devez le permettre', 'Demander s\'ils ont un mandat', 'Refuser et demander un parent', 'L\'enregistrer en vidéo'],
+                    correct: 2,
+                    explanation: 'Vous pouvez demander qu\'un parent soit présent. Vous avez le droit de questionner la fouille.'
+                },
+                {
+                    question: 'Quelqu\'un publie une photo gênante de vous en ligne. Que devriez-vous faire?',
+                    options: ['L\'ignorer', 'Publier de pires photos d\'eux', 'Signaler à la plateforme et conserver les preuves', 'Ne le dire à personne'],
+                    correct: 2,
+                    explanation: 'Signalez le contenu à la plateforme, sauvegardez les captures d\'écran et informez un adulte de confiance.'
+                },
+                {
+                    question: 'Votre employeur veut que vous travailliez 12 heures par jour à 14 ans. Est-ce légal?',
+                    options: ['Oui, toujours', 'Seulement en été', 'Non, cela viole les lois du travail', 'Seulement si vous acceptez'],
+                    correct: 2,
+                    explanation: 'Les lois du travail limitent les heures de travail pour les mineurs. À 14 ans, vous ne pouvez généralement pas travailler plus de 3 heures les jours d\'école.'
+                },
+                {
+                    question: 'Un propriétaire refuse de vous louer un appartement en raison de votre religion. Qu\'est-ce que c\'est?',
+                    options: ['Leur choix', 'De la discrimination', 'Une pratique commerciale normale', 'Autorisé dans la plupart des États'],
+                    correct: 1,
+                    explanation: 'C\'est de la discrimination au logement, ce qui est illégal. Signalez-le aux autorités compétentes.'
+                }
+            ],
+            es: [
+                {
+                    question: '¿Si un policía te detiene en la calle, cuál es tu primer derecho?',
+                    options: ['Permanecer en silencio y irte', 'Preguntar "¿Soy libre de irme?"', 'Responder todas las preguntas educadamente', 'Correr'],
+                    correct: 1,
+                    explanation: 'Tienes el derecho de preguntar "¿Soy libre de irme?" No estás obligado a responder preguntas sin un abogado.'
+                },
+                {
+                    question: '¿Tu escuela quiere registrar tu casillero. Qué puedes hacer?',
+                    options: ['Debes permitirlo', 'Preguntar si tienen una orden', 'Rehusar y pedir a un padre', 'Grabarlo en video'],
+                    correct: 2,
+                    explanation: 'Puedes pedir que esté presente un padre. Tienes derecho a cuestionar el registro.'
+                },
+                {
+                    question: 'Alguien publica una foto vergonzosa tuya en línea. ¿Qué deberías hacer?',
+                    options: ['Ignorarla', 'Publicar fotos peores de ellos', 'Reportar a la plataforma y guardar pruebas', 'No decirle a nadie'],
+                    correct: 2,
+                    explanation: 'Reporta el contenido a la plataforma, guarda capturas de pantalla e informa a un adulto de confianza.'
+                },
+                {
+                    question: '¿Tu empleador quiere que trabajes 12 horas al día a los 14 años. ¿Es esto legal?',
+                    options: ['Sí, siempre', 'Solo en verano', 'No, esto viola las leyes laborales', 'Solo si aceptas'],
+                    correct: 2,
+                    explanation: 'Las leyes laborales limitan las horas de trabajo para menores. A los 14 años, generalmente no puedes trabajar más de 3 horas en días de escuela.'
+                },
+                {
+                    question: '¿Un propietario se niega a rentarte un apartamento debido a tu religión. ¿Qué es esto?',
+                    options: ['Su elección', 'Discriminación', 'Una práctica comercial normal', 'Permitido en la mayoría de los estados'],
+                    correct: 1,
+                    explanation: 'Esta es discriminación en vivienda, que es ilegal. Repórtalo a las autoridades correspondientes.'
+                }
+            ]
+        };
+
+        const FAQ_DATA = {
+            en: [
+                {
+                    question: 'Can my school search my phone without permission?',
+                    answer: 'Not without reasonable suspicion. Schools need a specific reason to believe you have something illegal or against school rules. You can ask to have a parent present and can refuse if there\'s no warrant.'
+                },
+                {
+                    question: 'What should I do if a police officer stops me?',
+                    answer: 'Stay calm and polite. Ask "Am I free to leave?" If yes, walk away calmly. If not, say "I want to speak to a lawyer." Don\'t consent to searches. Do not lie or resist.'
+                },
+                {
+                    question: 'Do I have rights if I\'m in the country illegally?',
+                    answer: 'Yes. You have the right to free public education, emergency medical care, and legal representation. You also have rights during police stops and searches.'
+                },
+                {
+                    question: 'Can I be punished for speaking my mind at school?',
+                    answer: 'Not if it\'s peaceful and not disruptive. You have free speech rights, but schools can limit speech that\'s harmful, obscene, or causes disruption.'
+                },
+                {
+                    question: 'What\'s the legal minimum age to work?',
+                    answer: 'Typically 14 for most jobs, but some restrictions apply. At 14-15, you have limited hours (3 hours on school days). At 16+, more jobs are available but safety rules still apply.'
+                },
+                {
+                    question: 'Where can I report discrimination or harassment?',
+                    answer: 'You can report to school administration, HR at work, local police, your state\'s human rights commission, or organizations like the ACLU. If online, report to the platform.'
+                }
+            ],
+            fr: [
+                {
+                    question: 'Mon école peut-elle fouiller mon téléphone sans permission?',
+                    answer: 'Non, pas sans soupçon raisonnable. Les écoles ont besoin d\'une raison spécifique. Vous pouvez demander la présence d\'un parent.'
+                },
+                {
+                    question: 'Que dois-je faire si un policier m\'arrête?',
+                    answer: 'Restez calme et poli. Demandez "Suis-je libre de partir?" Dites "Je veux parler à un avocat" si arrêté. Ne consentez pas aux fouilles.'
+                },
+                {
+                    question: 'Ai-je des droits si je suis dans le pays illégalement?',
+                    answer: 'Oui. Vous avez droit à l\'éducation publique gratuite, aux soins d\'urgence et à une représentation légale.'
+                },
+                {
+                    question: 'Puis-je être puni pour avoir exprimé mon avis à l\'école?',
+                    answer: 'Non si c\'est pacifique. Vous avez des droits à la liberté d\'expression, mais les écoles peuvent limiter les discours nuisibles.'
+                },
+                {
+                    question: 'Quel est l\'âge légal minimum pour travailler?',
+                    answer: 'Généralement 14 ans. À 14-15 ans, il y a des restrictions d\'heures. À 16+, plus de jobs sont disponibles.'
+                },
+                {
+                    question: 'Où puis-je signaler la discrimination ou le harcèlement?',
+                    answer: 'À l\'administration scolaire, aux RH au travail, à la police locale ou aux organisations comme l\'ACLU.'
+                }
+            ],
+            es: [
+                {
+                    question: '¿Mi escuela puede registrar mi teléfono sin permiso?',
+                    answer: 'No sin sospecha razonable. Las escuelas necesitan una razón específica. Puedes pedir la presencia de un padre.'
+                },
+                {
+                    question: '¿Qué debo hacer si un policía me detiene?',
+                    answer: 'Mantente calmo y educado. Pregunta "¿Soy libre de irme?" Di "Quiero hablar con un abogado" si te detienen. No consientas búsquedas.'
+                },
+                {
+                    question: '¿Tengo derechos si estoy en el país ilegalmente?',
+                    answer: 'Sí. Tienes derecho a educación pública gratuita, atención médica de emergencia y representación legal.'
+                },
+                {
+                    question: '¿Puedo ser castigado por expresar mi opinión en la escuela?',
+                    answer: 'No si es pacífico. Tienes derechos de libertad de expresión, pero las escuelas pueden limitar discursos dañinos.'
+                },
+                {
+                    question: '¿Cuál es la edad legal mínima para trabajar?',
+                    answer: 'Generalmente 14 años. A los 14-15 años hay restricciones de horarios. A los 16+ hay más opciones.'
+                },
+                {
+                    question: '¿Dónde puedo reportar discriminación o acoso?',
+                    answer: 'A la administración escolar, RRHH en el trabajo, policía local u organizaciones como ACLU.'
+                }
+            ]
+        };
+
+        const LEGAL_RESOURCES = [
+            {
+                name: 'American Civil Liberties Union (ACLU)',
+                category: 'legal-aid',
+                description: 'Defends civil rights and liberties through litigation, lobbying, and public education.',
+                contact: 'Phone: 1-212-549-2500',
+                website: 'www.aclu.org'
+            },
+            {
+                name: 'Youth Law Center',
+                category: 'advocacy',
+                description: 'Advocates for the rights of youth in juvenile justice, education, and foster care systems.',
+                contact: 'Phone: 1-415-543-2348',
+                website: 'www.ylc.org'
+            },
+            {
+                name: 'Legal Services Corporation (LSC)',
+                category: 'legal-aid',
+                description: 'Provides funding for legal services to low-income Americans.',
+                contact: 'Phone: 1-202-295-1500',
+                website: 'www.lsc.gov'
+            },
+            {
+                name: 'The Trevor Project',
+                category: 'mental-health',
+                description: 'Crisis support and mental health services for LGBTQ+ youth.',
+                contact: 'Crisis Line: 1-866-488-7386',
+                website: 'www.thetrevorproject.org'
+            },
+            {
+                name: 'NAACP Legal Defense & Educational Fund',
+                category: 'advocacy',
+                description: 'Works to eliminate racial discrimination and achieve civil rights.',
+                contact: 'Phone: 1-212-965-2200',
+                website: 'www.naacpldf.org'
+            },
+            {
+                name: 'Planned Parenthood',
+                category: 'mental-health',
+                description: 'Provides health services and resources for sexual and reproductive health.',
+                contact: 'Hotline: 1-800-230-7526',
+                website: 'www.plannedparenthood.org'
+            }
+        ];
+
+        // Daily quotes
+        const QUOTES = {
+            en: [
+                'Justice is not a destination, but a journey.',
+                'Your rights are worth defending.',
+                'Every voice matters. Speak your truth.',
+                'Education is the foundation of justice.',
+                'You have the power to create change.',
+                'Know your rights. Protect your future.',
+                'In silence, injustice grows. Speak up.'
+            ],
+            fr: [
+                'La justice n\'est pas une destination, c\'est un voyage.',
+                'Vos droits méritent d\'être défendus.',
+                'Chaque voix compte. Parlez votre vérité.',
+                'L\'éducation est le fondement de la justice.',
+                'Vous avez le pouvoir de créer le changement.',
+                'Connaissez vos droits. Protégez votre avenir.',
+                'Dans le silence, l\'injustice grandit. Parlez.'
+            ],
+            es: [
+                'La justicia no es un destino, es un viaje.',
+                'Tus derechos merecen ser defendidos.',
+                'Cada voz importa. Habla tu verdad.',
+                'La educación es el fundamento de la justicia.',
+                'Tienes el poder de crear cambio.',
+                'Conoce tus derechos. Protege tu futuro.',
+                'En el silencio, crece la injusticia. Habla.'
+            ]
+        };
+
+        // =============================================
+        // INITIALIZATION & UTILITIES
+        // =============================================
+        function initApp() {
+            loadFromLocalStorage();
+            setupEventListeners();
+            updateUILanguage();
+            checkUserLogin();
+            displayQuoteOfDay();
+        }
+
+        function loadFromLocalStorage() {
+            const user = localStorage.getItem('justice_user');
+            const progress = localStorage.getItem('justice_progress');
+            const lang = localStorage.getItem('justice_language');
+            const theme = localStorage.getItem('justice_theme');
+
+            if (user) APP_STATE.user = JSON.parse(user);
+            if (progress) APP_STATE.progress = JSON.parse(progress);
+            if (lang) APP_STATE.language = lang;
+            if (theme) APP_STATE.theme = theme;
+
+            const reports = localStorage.getItem('justice_reports');
+            if (reports) APP_STATE.reports = JSON.parse(reports);
+
+            applyTheme(APP_STATE.theme);
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('justice_user', JSON.stringify(APP_STATE.user));
+            localStorage.setItem('justice_progress', JSON.stringify(APP_STATE.progress));
+            localStorage.setItem('justice_language', APP_STATE.language);
+            localStorage.setItem('justice_theme', APP_STATE.theme);
+            localStorage.setItem('justice_reports', JSON.stringify(APP_STATE.reports));
+        }
+
+        function checkUserLogin() {
+            if (APP_STATE.user && APP_STATE.user.loggedIn) {
+                showPage('home-page');
+                updateWelcomeMessage();
+            } else {
+                showPage('login-page');
+            }
+        }
+
+        function updateUILanguage() {
+            const lang = APP_STATE.language;
+            Object.keys(TRANSLATIONS[lang]).forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    if (id === 'welcome-message' && APP_STATE.user) {
+                        element.textContent = TRANSLATIONS[lang][id].replace('{name}', APP_STATE.user.name);
+                    } else {
+                        element.textContent = TRANSLATIONS[lang][id];
+                    }
+                }
+            });
+        }
+
+        function translate(key) {
+            return TRANSLATIONS[APP_STATE.language][key] || key;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+                if (pageId === 'rights-page') renderRightsAccordion();
+                if (pageId === 'quiz-page') renderQuiz();
+                if (pageId === 'help-page') renderResources();
+                if (pageId === 'faq-page') renderFAQ();
+            }
+            updateMenuActive(pageId);
+            closeMenus();
+        }
+
+        function updateMenuActive(pageId) {
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) link.classList.add('active');
+            });
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.page === pageId) btn.classList.add('active');
+            });
+        }
+
+        function closeMenus() {
+            document.getElementById('menu-overlay').classList.remove('open');
+            document.getElementById('menu-backdrop').classList.remove('active');
+            document.getElementById('settings-panel').classList.remove('open');
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                const themeSwitch = document.getElementById('theme-switch');
+                if (themeSwitch) themeSwitch.classList.add('active');
+                const themeLabel = document.getElementById('theme-label');
+                if (themeLabel) themeLabel.textContent = 'Dark Mode';
+            } else {
+                document.body.classList.remove('dark-mode');
+                const themeSwitch = document.getElementById('theme-switch');
+                if (themeSwitch) themeSwitch.classList.remove('active');
+                const themeLabel = document.getElementById('theme-label');
+                if (themeLabel) themeLabel.textContent = 'Light Mode';
+            }
+        }
+
+        function displayQuoteOfDay() {
+            const quotes = QUOTES[APP_STATE.language];
+            const day = new Date().getDate();
+            const quoteIndex = day % quotes.length;
+            document.getElementById('quote-text').textContent = quotes[quoteIndex];
+        }
+
+        // =============================================
+        // LOGIN & AUTHENTICATION
+        // =============================================
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const dob = document.getElementById('dob').value;
+
+            // Validate email
+            if (!email.includes('@')) {
+                document.getElementById('error-email').textContent = translate('error-invalid-email');
+                document.getElementById('error-email').classList.add('show');
+                return;
+            }
+
+            // Validate age (13-19)
+            const birthDate = new Date(dob);
+            const today = new Date();
+            const age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                const actualAge = age - 1;
+            } else {
+                const actualAge = age;
+            }
+
+            const actualAge = Math.floor((today - birthDate) / (365.25 * 24 * 60 * 60 * 1000));
+            if (actualAge < 13 || actualAge > 19) {
+                document.getElementById('error-dob').textContent = translate('error-invalid-age');
+                document.getElementById('error-dob').classList.add('show');
+                return;
+            }
+
+            // Clear errors
+            document.getElementById('error-email').classList.remove('show');
+            document.getElementById('error-dob').classList.remove('show');
+
+            // Create user
+            const name = email.split('@')[0];
+            APP_STATE.user = {
+                email,
+                name,
+                dob,
+                loggedIn: true,
+                createdAt: new Date().toISOString()
+            };
+
+            saveToLocalStorage();
+            showPage('home-page');
+            updateWelcomeMessage();
+        });
+
+        function updateWelcomeMessage() {
+            if (APP_STATE.user) {
+                const welcomeMsg = document.getElementById('welcome-message');
+                welcomeMsg.textContent = translate('welcome-message').replace('{name}', APP_STATE.user.name);
+            }
+        }
+
+        // =============================================
+        // RIGHTS ACCORDION
+        // =============================================
+        function renderRightsAccordion() {
+            const container = document.getElementById('accordion-container');
+            container.innerHTML = '';
+            const rights = RIGHTS_CATEGORIES[APP_STATE.language];
+            rights.forEach((category, index) => {
+                const accordion = document.createElement('div');
+                accordion.className = 'accordion';
+                accordion.innerHTML = `
+                    <div class="accordion-header">
+                        <span>${category.icon} ${category.title}</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Key Rights:</h4>
+                        <p>${category.content.rights}</p>
+                        <h4>Examples:</h4>
+                        <p>${category.content.examples}</p>
+                        <h4>What to Do If...</h4>
+                        <p>${category.content.action}</p>
+                    </div>
+                `;
+                accordion.querySelector('.accordion-header').addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    this.nextElementSibling.classList.toggle('active');
+                });
+                container.appendChild(accordion);
+            });
+        }
+
+        // =============================================
+        // REPORT FORM
+        // =============================================
+        document.getElementById('report-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const incidentType = document.getElementById('incident-type').value;
+            const incidentDate = document.getElementById('incident-date').value;
+            const description = document.getElementById('incident-description').value;
+            const location = document.getElementById('incident-location').value;
+            const anonymous = document.getElementById('anonymous-report').checked;
+
+            const report = {
+                id: Date.now(),
+                type: incidentType,
+                date: incidentDate,
+                description: description,
+                location: location,
+                anonymous: anonymous,
+                submittedAt: new Date().toISOString()
+            };
+
+            APP_STATE.reports.push(report);
+            APP_STATE.progress.reportsSubmitted = APP_STATE.reports.length;
+            updateProgress();
+            saveToLocalStorage();
+
+            // Show confirmation
+            const confirmation = document.getElementById('report-confirmation');
+            confirmation.classList.add('show');
+            setTimeout(() => {
+                confirmation.classList.remove('show');
+                document.getElementById('report-form').reset();
+            }, 3000);
+        });
+
+        // =============================================
+        // RESOURCES / HELP PAGE
+        // =============================================
+        function renderResources(filter = 'all') {
+            const container = document.getElementById('resources-grid');
+            container.innerHTML = '';
+
+            let filtered = LEGAL_RESOURCES;
+            if (filter !== 'all') {
+                filtered = LEGAL_RESOURCES.filter(r => r.category === filter);
+            }
+
+            filtered.forEach(resource => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="resource-name">${resource.name}</div>
+                    <div class="resource-category">${resource.category.replace('-', ' ').toUpperCase()}</div>
+                    <div class="resource-description">${resource.description}</div>
+                    <div class="resource-contact"><strong>Contact:</strong> ${resource.contact}</div>
+                    <a href="https://${resource.website}" target="_blank" class="resource-link">${resource.website}</a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('resource-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.resource-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Category filters
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderResources(this.dataset.category);
+            });
+        });
+
+        // =============================================
+        // QUIZ
+        // =============================================
+        function renderQuiz() {
+            const questions = QUIZ_QUESTIONS[APP_STATE.language];
+            const container = document.getElementById('quiz-content');
+            const progressContainer = document.getElementById('quiz-progress');
+
+            // Progress dots
+            progressContainer.innerHTML = '';
+            questions.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = `progress-dot ${index === APP_STATE.currentQuizQuestion ? 'active' : ''} ${APP_STATE.quizAnswers[index] !== undefined ? 'completed' : ''}`;
+                progressContainer.appendChild(dot);
+            });
+
+            const question = questions[APP_STATE.currentQuizQuestion];
+            container.innerHTML = `
+                <div class="quiz-question">${APP_STATE.currentQuizQuestion + 1}. ${question.question}</div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div class="explanation" id="quiz-explanation"></div>
+            `;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            question.options.forEach((option, index) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'quiz-option';
+                input.value = index;
+                if (APP_STATE.quizAnswers[APP_STATE.currentQuizQuestion] === index) {
+                    input.checked = true;
+                    label.classList.add('selected');
+                }
+                input.addEventListener('change', function() {
+                    APP_STATE.quizAnswers[APP_STATE.currentQuizQuestion] = index;
+                    label.parentElement.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'incorrect');
+                    });
+                    label.classList.add('selected');
+
+                    if (APP_STATE.quizSubmitted) {
+                        if (index === question.correct) {
+                            label.classList.add('correct');
+                        } else {
+                            label.classList.add('incorrect');
+                        }
+                        question.options.forEach((_, i) => {
+                            if (i === question.correct) {
+                                document.querySelectorAll('.option')[i].classList.add('correct');
+                            }
+                        });
+                    }
+                });
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(option));
+                optionsContainer.appendChild(label);
+            });
+
+            // Show explanation if submitted
+            if (APP_STATE.quizSubmitted) {
+                const explanation = document.getElementById('quiz-explanation');
+                explanation.textContent = question.explanation;
+                explanation.classList.add('show');
+            }
+
+            // Navigation buttons
+            document.getElementById('btn-previous-q').style.display = APP_STATE.currentQuizQuestion > 0 ? 'block' : 'none';
+            document.getElementById('btn-next-q').textContent = APP_STATE.currentQuizQuestion === questions.length - 1 && APP_STATE.quizSubmitted ? 'Submit Quiz' : 'Next →';
+
+            if (APP_STATE.currentQuizQuestion === questions.length - 1 && APP_STATE.quizSubmitted) {
+                document.getElementById('btn-next-q').addEventListener('click', submitQuiz);
+            }
+        }
+
+        document.getElementById('btn-next-q').addEventListener('click', function() {
+            const questions = QUIZ_QUESTIONS[APP_STATE.language];
+            if (APP_STATE.currentQuizQuestion < questions.length - 1) {
+                APP_STATE.currentQuizQuestion++;
+                renderQuiz();
+            } else if (!APP_STATE.quizSubmitted) {
+                APP_STATE.quizSubmitted = true;
+                calculateScore();
+                renderQuiz();
+            }
+        });
+
+        document.getElementById('btn-previous-q').addEventListener('click', function() {
+            if (APP_STATE.currentQuizQuestion > 0) {
+                APP_STATE.currentQuizQuestion--;
+                renderQuiz();
+            }
+        });
+
+        function calculateScore() {
+            const questions = QUIZ_QUESTIONS[APP_STATE.language];
+            let score = 0;
+            Object.keys(APP_STATE.quizAnswers).forEach(key => {
+                if (APP_STATE.quizAnswers[key] === questions[key].correct) {
+                    score++;
+                }
+            });
+            APP_STATE.progress.quizScore = score;
+            APP_STATE.progress.quizTaken = true;
+            updateProgress();
+            saveToLocalStorage();
+        }
+
+        function submitQuiz() {
+            APP_STATE.currentQuizQuestion = 0;
+            APP_STATE.quizSubmitted = false;
+            APP_STATE.quizAnswers = {};
+            showPage('home-page');
+        }
+
+        // =============================================
+        // FAQ
+        // =============================================
+        function renderFAQ() {
+            const container = document.getElementById('faq-accordion-container');
+            container.innerHTML = '';
+            const faqs = FAQ_DATA[APP_STATE.language];
+            faqs.forEach(faq => {
+                const accordion = document.createElement('div');
+                accordion.className = 'accordion';
+                accordion.innerHTML = `
+                    <div class="accordion-header">
+                        <span>${faq.question}</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>${faq.answer}</p>
+                    </div>
+                `;
+                accordion.querySelector('.accordion-header').addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    this.nextElementSibling.classList.toggle('active');
+                });
+                container.appendChild(accordion);
+            });
+        }
+
+        // =============================================
+        // SETTINGS
+        // =============================================
+        document.getElementById('settings-btn').addEventListener('click', function() {
+            document.getElementById('settings-panel').classList.add('open');
+        });
+
+        document.getElementById('settings-close').addEventListener('click', function() {
+            document.getElementById('settings-panel').classList.remove('open');
+        });
+
+        // Language selector
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                APP_STATE.language = this.dataset.lang;
+                saveToLocalStorage();
+                updateUILanguage();
+                displayQuoteOfDay();
+                if (document.getElementById('home-page').classList.contains('active')) {
+                    showPage('home-page');
+                }
+            });
+        });
+
+        // Theme toggle
+        document.getElementById('theme-toggle-btn').addEventListener('click', function() {
+            APP_STATE.theme = APP_STATE.theme === 'light' ? 'dark' : 'light';
+            applyTheme(APP_STATE.theme);
+            saveToLocalStorage();
+        });
+
+        // Clear data
+        document.getElementById('btn-clear-data').addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                localStorage.clear();
+                APP_STATE.user = null;
+                APP_STATE.progress = { quizScore: 0, quizTaken: false, reportsSubmitted: 0 };
+                APP_STATE.reports = [];
+                APP_STATE.quizAnswers = {};
+                showPage('login-page');
+                document.getElementById('login-form').reset();
+                document.getElementById('settings-panel').classList.remove('open');
+            }
+        });
+
+        // Logout
+        document.getElementById('btn-logout').addEventListener('click', function() {
+            APP_STATE.user = null;
+            APP_STATE.user = { loggedIn: false };
+            saveToLocalStorage();
+            showPage('login-page');
+            document.getElementById('login-form').reset();
+            document.getElementById('settings-panel').classList.remove('open');
+        });
+
+        // =============================================
+        // NAVIGATION
+        // =============================================
+        document.getElementById('hamburger-btn').addEventListener('click', function() {
+            document.getElementById('menu-overlay').classList.add('open');
+            document.getElementById('menu-backdrop').classList.add('active');
+        });
+
+        document.getElementById('menu-backdrop').addEventListener('click', function() {
+            closeMenus();
+        });
+
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.dataset.page;
+                showPage(pageId);
+            });
+        });
+
+        document.getElementById('home-btn-nav').addEventListener('click', function() {
+            showPage('home-page');
+        });
+
+        // Home page card navigation
+        document.getElementById('card-rights').addEventListener('click', () => showPage('rights-page'));
+        document.getElementById('card-report').addEventListener('click', () => showPage('report-page'));
+        document.getElementById('card-help').addEventListener('click', () => showPage('help-page'));
+        document.getElementById('card-quiz').addEventListener('click', () => showPage('quiz-page'));
+        document.getElementById('card-faq').addEventListener('click', () => showPage('faq-page'));
+
+        // Bottom mobile navigation
+        document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const pageId = this.dataset.page;
+                showPage(pageId);
+            });
+        });
+
+        // =============================================
+        // PROGRESS TRACKER
+        // =============================================
+        function updateProgress() {
+            const quizPercent = APP_STATE.progress.quizTaken ? 100 : 0;
+            document.getElementById('progress-fill-quiz').style.width = quizPercent + '%';
+            document.getElementById('progress-percent-quiz').textContent = quizPercent + '%';
+            document.getElementById('progress-percent-reports').textContent = APP_STATE.progress.reportsSubmitted;
+        }
+
+        function setupEventListeners() {
+            // Event listeners setup (already done inline)
+        }
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Initialize language buttons
+        const languageButtons = document.querySelectorAll('.lang-btn');
+        if (languageButtons.length > 0) {
+            if (APP_STATE.language === 'fr') languageButtons[1].classList.add('active');
+            else if (APP_STATE.language === 'es') languageButtons[2].classList.add('active');
+            else languageButtons[0].classList.add('active');
+        }
+    </script>
+</body>
+</html>
